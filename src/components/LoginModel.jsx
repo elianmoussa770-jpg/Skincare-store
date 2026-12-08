@@ -1,32 +1,55 @@
+
 import { useState, useContext } from "react";
 import { ShopContext } from "../context/ShopContext";
 
 export default function LoginModel() {
-
-  const { showLogin, setShowLogin, setCart } = useContext(ShopContext);
+  const { showLogin, setShowLogin } = useContext(ShopContext);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   if (!showLogin) return null;
 
-  const handleLogin = () => {
-
+  const handleLogin = async () => {
     if (!email || !password) {
       alert("Fill all fields");
       return;
     }
 
-    setCart((prev) => [...prev, { name: "Product", qty: 1 }]);
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
+        }
+      );
 
-    setShowLogin(false);
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || "Login failed");
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      alert("Login successful!");
+      setShowLogin(false);
+
+    } catch (error) {
+      alert("Could not connect to the server.");
+      console.error(error);
+    }
   };
 
   return (
     <div style={overlayStyle}>
-
       <div style={boxStyle}>
-
         <h2>Login to continue</h2>
 
         <input
@@ -49,9 +72,7 @@ export default function LoginModel() {
         <button onClick={() => setShowLogin(false)}>
           Cancel
         </button>
-
       </div>
-
     </div>
   );
 }

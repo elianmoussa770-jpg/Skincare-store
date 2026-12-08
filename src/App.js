@@ -10,7 +10,7 @@ import Privacy from "./pages/Privacy";
 import Category from "./pages/Category";
 import Checkout from "./pages/Checkout";
 import Success from "./pages/Success";
-
+import Signup from "./pages/Signup";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -29,6 +29,7 @@ export default function App() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/category/:name" element={<Category />} />
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/signup" element={<Signup />} />
         <Route path="/success" element={<Success />} />
       </Routes>
 
